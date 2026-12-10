@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandela Forum 2027 – allestimento CC27 v1.3 in 3D</title>
+<meta name="description" content="Nelson Mandela Forum, allestimento CC27 indoor ipotesi v1.3: modello 3D navigabile. © 2026 Giuseppe Malgeri – Nelson Mandela Forum.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: strumento tecnico da sopralluogo, asciutto e preciso
+   IDEA: il tavolo del modellino di cantiere, con cartellino quote accanto
+   PICTURE: il modello 3D a tutto schermo, è lui la figura
+   COLOUR and TYPE: navy #0b1433 per il pannello, rosso #e8452c come accento (i punti delle etichette), Red Hat Display/Text
+   LAYOUT: tela piena; pannello flottante a sinistra, che sotto i 760px diventa un foglio in basso */
+:root{color-scheme:light dark;--navy:#0b1433;--ink:#eef1f8;--mute:#a9b3cc;--acc:#e8452c;--line:#26305a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#8d9198;font:15px/1.45 "Red Hat Text",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;touch-action:none}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Ctext x='20' y='150' transform='rotate(-20 260 130)' font-family='sans-serif' font-size='20' font-weight='700' fill='white' fill-opacity='0.10'%3E%C2%A9 Giuseppe Malgeri %E2%80%93 Nelson Mandela Forum%3C/text%3E%3C/svg%3E")}
+.lbl{font:700 12px/1 "Red Hat Text",sans-serif;color:#111;background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.55);border-radius:6px;padding:5px 7px;white-space:nowrap;transform:translateY(-22px);position:relative}
+.lbl::after{content:"";position:absolute;left:50%;top:100%;width:9px;height:9px;margin:9px 0 0 -5px;border-radius:50%;background:var(--acc);border:2px solid #fff}
+#panel{position:fixed;z-index:5;top:14px;left:14px;width:308px;max-height:calc(100% - 28px);overflow:auto;background:var(--navy);color:var(--ink);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:16px 16px 12px}
+#panel h1{font:800 21px/1.1 "Red Hat Display",sans-serif;margin:0 0 4px;text-wrap:balance}
+#panel .sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+#panel h2{font:700 13px/1.2 "Red Hat Display",sans-serif;color:var(--mute);margin:14px 0 7px;letter-spacing:.02em}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button,.tog{font:500 14px "Red Hat Text",sans-serif;color:var(--ink);background:#18224a;border:1px solid var(--line);border-radius:9px;min-height:40px;padding:8px 10px;cursor:pointer;text-align:left}
+button:hover{background:#212c5c}button:focus-visible,.tog:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tog{display:flex;align-items:center;gap:9px;margin:0 0 5px;min-height:38px}
+.tog input{width:18px;height:18px;accent-color:var(--acc)}
+.cap{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:14px}
+.cap b{font:800 17px "Red Hat Display",sans-serif;text-align:right;white-space:nowrap}
+.cap .big{font-size:24px;color:#fff}
+.note{color:var(--mute);font-size:12.5px;margin:10px 0 0}
+#seatinfo{margin-top:8px;font-size:13.5px;color:#ffd7cf;min-height:1.4em}
+#tip{position:fixed;z-index:6;pointer-events:none;background:#fff;color:#111;font:700 13px "Red Hat Text";border-radius:7px;padding:6px 9px;box-shadow:0 4px 14px rgba(0,0,0,.3);display:none;white-space:nowrap}
+#foot{position:fixed;z-index:4;right:12px;bottom:10px;text-align:right;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);font-size:12px;line-height:1.35}
+#foot strong{font:800 14px "Red Hat Display",sans-serif}
+#load{position:fixed;z-index:7;inset:0;display:grid;place-items:center;background:#8d9198;color:#0b1433;font:700 17px "Red Hat Display",sans-serif}
+#load .bar{width:min(320px,70vw);height:8px;background:rgba(11,20,51,.2);border-radius:4px;margin-top:10px;overflow:hidden}
+#load .bar i{display:block;height:100%;width:0;background:var(--acc)}
+#hide{display:none}
+@media(max-width:760px){
+ #panel{top:auto;bottom:0;left:0;right:0;width:auto;max-height:46%;border-radius:14px 14px 0 0;padding:12px 14px}
+ #panel h1{font-size:18px;padding-right:76px}.views{grid-template-columns:repeat(3,1fr)}
+ #foot{top:10px;bottom:auto;font-size:11px}#foot strong{font-size:12px}
+ #hide{display:inline-block;position:absolute;top:10px;right:12px;min-height:34px;padding:4px 10px}
+ #panel.min{max-height:56px;overflow:hidden}
+}
+</style>
+<div id="stage"></div>
+<div id="wm"></div>
+<div id="load"><div>Caricamento modello 3D… <span id="pct">0 %</span><div class="bar"><i id="barfill"></i></div></div></div>
+
+<aside id="panel">
+  <button id="hide" type="button">Riduci</button>
+  <h1>Nelson Mandela Forum · CC27 indoor</h1>
+  <p class="sub">Modello navigabile dell'ipotesi v1.3. Trascina per ruotare, rotella o due dita per lo zoom, tasto destro o tre dita per spostarti.</p>
+
+  <h2>Viste</h2>
+  <div class="views" id="views"></div>
+
+  <h2>Dal posto</h2>
+  <button id="seatbtn" type="button" style="width:100%">Clicca un posto per vedere da lì</button>
+  <div id="seatinfo"></div>
+
+  <h2>Elementi</h2>
+  <div id="layers"></div>
+
+  <h2>Capienze</h2>
+  <div class="cap">
+    <span>Parterre in piedi, quota +1,20</span><b>2.563</b>
+    <span>Posti a sedere</span><b>5.011</b>
+    <span>Capienza complessiva</span><b class="big">7.574</b>
+    <span>Area libera del parterre</span><b>1.281,97 mq</b>
+  </div>
+  <p class="note">Quota 0,00 = fagiolo. Parterre a +1,20. Stage Z e stage B a +3,20 (2,00 m sul parterre, da confermare con la produzione); transenne h 1,20; regia e tecnica schematiche. CETA: Malgeri 1 e trapezio nord chiusi (353 posti in vendita). Cerchio e ring LED video residenti spenti, tribune ovest chiuse. Un clic sul modello mostra la quota del punto.</p>
+</aside>
+
+<div id="tip"></div>
+<div id="foot"><strong>Giuseppe Malgeri – Nelson Mandela Forum</strong><br>© 2026 Giuseppe Malgeri – Nelson Mandela Forum. Tutti i diritti riservati.<br>Vietata copia, riproduzione e modifica senza autorizzazione scritta.</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {CSS2DRenderer,CSS2DObject} from "three/addons/renderers/CSS2DRenderer.js";
+{
+const $=id=>document.getElementById(id);
+document.addEventListener("contextmenu",e=>e.preventDefault());
+// coordinate del disegno (x, y, quota) -> three (x, quota, -y)
+const P=(x,y,z)=>new THREE.Vector3(x,z,-y);
+const stage=$("stage");
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+const lr=new CSS2DRenderer();lr.domElement.style.cssText="position:absolute;inset:0;pointer-events:none";stage.appendChild(lr.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x8d9198);
+const cam=new THREE.PerspectiveCamera(45,1,0.3,1500);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.495;ctl.screenSpacePanning=true;
+scene.add(new THREE.HemisphereLight(0xe4ebf4,0x57534d,1.35));
+const sun=new THREE.DirectionalLight(0xfff6ea,2.1);sun.position.copy(P(80,-20,90));sun.target.position.copy(P(138,50,0));
+sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-80,right:80,top:80,bottom:-80,near:10,far:260});sun.shadow.bias=-0.0006;sun.shadow.normalBias=0.04;
+scene.add(sun,sun.target);
+
+const VIEWS=[
+ ["Aerea sud-ovest",P(88,-22,62),P(137,50,2)],
+ ["Aerea nord-est",P(188,124,62),P(134,50,2)],
+ ["Pianta",P(138.5,50.4,150),P(138.5,50.5,0)],
+ ["Tribuna sud",P(127,9.5,8.6),P(128.5,60,2.2)],
+ ["Tribuna nord",P(124,96.5,9.9),P(128,35,1.8)],
+ ["CETA, file basse",P(143.6,47,3.2),P(128,50,3)]];
+const LABELS=[["Stage Z +3,20",128.2,57,3.2],["Stage B +3,20",128.3,26.3,3.2],["Regia",127.5,88.2,2.6],["Corridoio tecnico",125.9,34.5,1.3],
+ ["Pedana disabili",115.8,59.4,2.1],["Parterre +1,20 (in piedi)",139,38,1.2],["Tecnica sotto tribuna sud",132,12,2.8],["Tribuna sud",118,8,8.6],
+ ["Tribuna nord",116,96,8.6],["CETA aperta",145.5,46,3.6],["Malgeri 1 e trap. nord chiusi",147.3,68.5,3.1],["Gradinata est",160,50,9.1]];
+const GROUPS=[["allestimento","Allestimento (palchi, transenne, regia)",true],["posti","Posti a sedere",true],["tribune","Tribune e gradinate",true],
+ ["pareti","Pareti e pilastri",true],["copertura","Copertura e travi",false],["etichette","Etichette",true],["ombre","Ombre",true]];
+const meshes={};const lbls=[];
+for(const [t,x,y,z] of LABELS){const d=document.createElement("div");d.className="lbl";d.textContent=t;const o=new CSS2DObject(d);o.position.copy(P(x,y,z));scene.add(o);lbls.push(o)}
+
+const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.fov=w<760?60:45;cam.updateProjectionMatrix()};
+addEventListener("resize",resize);resize();
+
+let anim=null;
+function go(pos,tgt,ms=1100){const p0=cam.position.clone(),t0=ctl.target.clone(),st=performance.now();
+ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ anim=n=>{let k=still?1:Math.min(1,(n-st)/ms);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(p0,pos,k);ctl.target.lerpVectors(t0,tgt,k);if(k>=1)anim=null}}
+$("views").innerHTML=VIEWS.map((v,i)=>`<button type="button" data-v="${i}">${v[0]}</button>`).join("");
+$("views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=VIEWS[+b.dataset.v];go(v[1],v[2]);$("seatinfo").textContent=""});
+cam.position.copy(VIEWS[0][1]);ctl.target.copy(VIEWS[0][2]);
+
+$("layers").innerHTML=GROUPS.map(([k,t,on])=>`<label class="tog"><input type="checkbox" data-g="${k}" ${on?"checked":""}>${t}</label>`).join("");
+function apply(k,on){
+ if(k==="etichette"){lbls.forEach(o=>o.visible=on);return}
+ if(k==="ombre"){renderer.shadowMap.enabled=on;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true});return}
+ (meshes[k]||[]).forEach(m=>m.visible=on)}
+$("layers").addEventListener("change",e=>apply(e.target.dataset.g,e.target.checked));
+
+const onLoad=g=>{
+ g.scene.traverse(o=>{if(!o.isMesh)return;
+  const [cat,mat]=o.name.split("__");const key=(mat==="wall"||mat==="pillars")?"pareti":(cat==="edificio"?"pavimento":cat);
+  (meshes[key]=meshes[key]||[]).push(o);
+  const m=o.material;m.flatShading=true;m.side=THREE.DoubleSide;m.metalness=Math.min(m.metalness,.3);m.roughness=.75;
+  if(mat==="roof"){m.transparent=true;m.opacity=.35;m.depthWrite=false}
+  m.needsUpdate=true;o.castShadow=mat!=="floor"&&mat!=="parterre"&&mat!=="roof";o.receiveShadow=true});
+ scene.add(g.scene);
+ GROUPS.forEach(([k,,on])=>apply(k,on));
+ $("load").remove();
+};
+const fail=()=>{$("pct").textContent="non riuscito. Ricarica la pagina."};
+(async()=>{try{const PARTS=["scene.part1.bin","scene.part2.bin"],T=7349264;let got=0;const bufs=[];
+ for(const p of PARTS){const r=await fetch(p);if(!r.ok)throw new Error(p);const rd=r.body.getReader();
+  for(;;){const {done,value}=await rd.read();if(done)break;bufs.push(value);got+=value.length;
+   const pc=Math.min(99,Math.round(got/T*100));$("pct").textContent=`${pc} %  ·  ${(got/1e6).toFixed(1).replace(".",",")} di ${(T/1e6).toFixed(1).replace(".",",")} MB`;$("barfill").style.width=pc+"%"}}
+ const u=new Uint8Array(got);let o=0;for(const b of bufs){u.set(b,o);o+=b.length}
+ new GLTFLoader().parse(u.buffer,"",onLoad,fail)}catch(e){fail()}})();
+
+// clic: quota del punto, oppure posizionamento "dal posto"
+let seatMode=false;const ray=new THREE.Raycaster();const tip=$("tip");let down=null;
+$("seatbtn").addEventListener("click",()=>{seatMode=!seatMode;$("seatbtn").classList.toggle("on",seatMode);$("seatbtn").textContent=seatMode?"Ora clicca un posto o un punto del parterre":"Clicca un posto per vedere da lì"});
+renderer.domElement.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY]});
+renderer.domElement.addEventListener("pointerup",e=>{
+ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+ const v=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v,cam);
+ const vis=Object.values(meshes).flat().filter(m=>m.visible);const hit=ray.intersectObjects(vis,false)[0];
+ if(!hit){tip.style.display="none";return}
+ const q=hit.point.y,f=n=>(n>=0?"+":"")+n.toFixed(2).replace(".",",");
+ if(seatMode){
+  const name=hit.object.name;const up=name.startsWith("posti")?0.8:(name.includes("parterre")||name.includes("floor"))?1.6:1.2;
+  const eye=hit.point.clone();eye.y+=up;const tgt=P(128.2,57,3.2);
+  if(eye.distanceTo(tgt)<6)tgt.copy(P(128.3,26.3,3.2));
+  go(eye.clone().add(tgt.clone().sub(eye).setLength(0.4)),tgt,900);
+  $("seatinfo").textContent=`Occhio a quota ${f(q+up)} m (${up===1.6?"in piedi":"seduto"}). Distanza dal centro dello stage Z: ${tgt.distanceTo(eye).toFixed(1).replace(".",",")} m.`;
+  seatMode=false;$("seatbtn").classList.remove("on");$("seatbtn").textContent="Clicca un posto per vedere da lì";tip.style.display="none";return}
+ tip.textContent=`quota ${f(q)} m`;tip.style.left=(e.clientX+12)+"px";tip.style.top=(e.clientY-30)+"px";tip.style.display="block";
+ clearTimeout(tip._t);tip._t=setTimeout(()=>tip.style.display="none",2600)});
+$("hide").addEventListener("click",()=>{const m=$("panel").classList.toggle("min");$("hide").textContent=m?"Apri":"Riduci"});
+
+renderer.setAnimationLoop(n=>{if(anim)anim(n);ctl.update();renderer.render(scene,cam);lr.render(scene,cam)});
+}
+</script>
+</body>
+</html>
