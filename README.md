@@ -1,4 +1,4 @@
-# Nelson Mandela Forum – allestimento CC27 indoor, ipotesi v1.3
+# Nelson Mandela Forum – allestimento CC27 indoor, ipotesi v2.4
 
 Modello 3D navigabile dell'allestimento al Nelson Mandela Forum di Firenze: stage Z e stage B, regia, transenne, tribune e gradinate.
 

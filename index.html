@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mandela Forum 2027 – allestimento CC27 v1.3 in 3D</title>
-<meta name="description" content="Nelson Mandela Forum, allestimento CC27 indoor ipotesi v1.3: modello 3D navigabile. © 2026 Giuseppe Malgeri – Nelson Mandela Forum.">
+<title>Mandela Forum 2027 – allestimento CC27 v2.4 in 3D</title>
+<meta name="description" content="Nelson Mandela Forum, allestimento CC27 indoor ipotesi v2.4: modello 3D navigabile. © 2026 Giuseppe Malgeri – Nelson Mandela Forum.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +64,7 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 <aside id="panel">
   <button id="hide" type="button">Riduci</button>
   <h1>Nelson Mandela Forum · CC27 indoor</h1>
-  <p class="sub">Modello navigabile dell'ipotesi v1.3. Trascina per ruotare, rotella o due dita per lo zoom, tasto destro o tre dita per spostarti.</p>
+  <p class="sub">Modello navigabile dell'ipotesi v2.4. Trascina per ruotare, rotella o due dita per lo zoom, tasto destro o tre dita per spostarti.</p>
 
   <h2>Viste</h2>
   <div class="views" id="views"></div>
@@ -78,12 +78,12 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 
   <h2>Capienze</h2>
   <div class="cap">
-    <span>Parterre in piedi, quota +1,20</span><b>2.563</b>
-    <span>Posti a sedere</span><b>5.011</b>
-    <span>Capienza complessiva</span><b class="big">7.574</b>
-    <span>Area libera del parterre</span><b>1.281,97 mq</b>
+    <span>Parterre in piedi, quota +1,20</span><b>2.602</b>
+    <span>Posti a sedere</span><b>4.947</b>
+    <span>Capienza complessiva</span><b class="big">7.549</b>
+    <span>Area libera del parterre</span><b>1.301,35 mq</b>
   </div>
-  <p class="note">Quota 0,00 = fagiolo. Parterre a +1,20. Stage Z e stage B a +3,20 (2,00 m sul parterre, da confermare con la produzione); transenne h 1,20; regia e tecnica schematiche. CETA: Malgeri 1 e trapezio nord chiusi (353 posti in vendita). Cerchio e ring LED video residenti spenti, tribune ovest chiuse. Un clic sul modello mostra la quota del punto.</p>
+  <p class="note">Quota 0,00 = fagiolo. Parterre a +1,20. Stage Z e stage B a +3,20 (2,00 m sul parterre, da confermare con la produzione); transenne h 1,20; regia e tecnica schematiche. CETA: Malgeri 1, Malgeri 2 e trapezio nord chiusi e spostati nell'angolo nord-ovest del parterre (289 posti in vendita). Cerchio e ring LED video residenti spenti, tribune ovest chiuse. Un clic sul modello mostra la quota del punto.</p>
 </aside>
 
 <div id="tip"></div>
@@ -126,7 +126,7 @@ const VIEWS=[
  ["CETA, file basse",P(143.6,47,3.2),P(128,50,3)]];
 const LABELS=[["Stage Z +3,20",128.2,57,3.2],["Stage B +3,20",128.3,26.3,3.2],["Regia",127.5,88.2,2.6],["Corridoio tecnico",125.9,34.5,1.3],
  ["Pedana disabili",115.8,59.4,2.1],["Parterre +1,20 (in piedi)",139,38,1.2],["Tecnica sotto tribuna sud",132,12,2.8],["Tribuna sud",118,8,8.6],
- ["Tribuna nord",116,96,8.6],["CETA aperta",145.5,46,3.6],["Malgeri 1 e trap. nord chiusi",147.3,68.5,3.1],["Gradinata est",160,50,9.1]];
+ ["Tribuna nord",116,96,8.6],["CETA aperta",145.5,46,3.6],["Malgeri 1-2 e trap. N chiusi",114.4,83.6,3.1],["Gradinata est",160,50,9.1]];
 const GROUPS=[["allestimento","Allestimento (palchi, transenne, regia)",true],["posti","Posti a sedere",true],["tribune","Tribune e gradinate",true],
  ["pareti","Pareti e pilastri",true],["copertura","Copertura e travi",false],["etichette","Etichette",true],["ombre","Ombre",true]];
 const meshes={};const lbls=[];
@@ -162,7 +162,7 @@ const onLoad=g=>{
  $("load").remove();
 };
 const fail=()=>{$("pct").textContent="non riuscito. Ricarica la pagina."};
-(async()=>{try{const PARTS=["scene.part1.bin","scene.part2.bin"],T=7349264;let got=0;const bufs=[];
+(async()=>{try{const PARTS=["scene.part1.bin","scene.part2.bin"],T=7357940;let got=0;const bufs=[];
  for(const p of PARTS){const r=await fetch(p);if(!r.ok)throw new Error(p);const rd=r.body.getReader();
   for(;;){const {done,value}=await rd.read();if(done)break;bufs.push(value);got+=value.length;
    const pc=Math.min(99,Math.round(got/T*100));$("pct").textContent=`${pc} %  ·  ${(got/1e6).toFixed(1).replace(".",",")} di ${(T/1e6).toFixed(1).replace(".",",")} MB`;$("barfill").style.width=pc+"%"}}
